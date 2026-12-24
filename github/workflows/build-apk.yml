@@ -33,3 +33,10 @@ jobs:
         with:
           name: hisabi-workers-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Upload APK to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-debug
+          name: Latest Debug APK
+          files: app/build/outputs/apk/debug/app-debug.apk
+          make_latest: false
